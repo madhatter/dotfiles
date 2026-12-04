@@ -87,3 +87,7 @@ mcp_servers:
 # fallback_model:
 #   provider: openrouter
 #   model: anthropic/claude-sonnet-4
+
+cron:
+  # Skip missed runs instead of executing them once after startup
+  catch_up_missed: false
