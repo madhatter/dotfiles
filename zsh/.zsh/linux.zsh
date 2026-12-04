@@ -16,3 +16,7 @@ alias audio-m32up='pactl set-card-profile alsa_card.pci-0000_0b_00.1 output:hdmi
 
 # systemd user ssh-agent (ssh-agent.socket)
 [[ -S "$XDG_RUNTIME_DIR/ssh-agent.socket" ]] && export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent.socket"
+
+# opencode: merge local LLM providers from llm-local into the global config
+[[ -f "$HOME/code/llm-local/config/opencode_orchestrator.json" ]] && \
+  export OPENCODE_CONFIG="$HOME/code/llm-local/config/opencode_orchestrator.json"
