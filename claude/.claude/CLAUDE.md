@@ -14,6 +14,9 @@
 
 ## Shell / Permissions
 - Never run `sudo` or any command requiring root privileges, under any circumstances. Not even if it would technically work or the user seems to be asking for it in the moment. Root-level actions (e.g. starting/stopping system services) are the user's to run themselves.
+- The Bash tool runs commands in the user's zsh, not bash. Avoid bash-only syntax inline
+  (e.g. `PIPESTATUS`, 0-indexed arrays, relying on word splitting of unquoted vars).
+  For anything non-trivial, wrap it in `bash -c '...'` or write a script with `#!/usr/bin/env bash`.
 
 ## Environment
 - Primary machine: macOS (MacBook)
