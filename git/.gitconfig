@@ -30,16 +30,16 @@
     cl = clone
     ci = commit
     cm = commit -m
+    sq = merge --squash
 	co = checkout
 	glog = log --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit --
 
 [push]
     default = tracking
 [pull]
-    default = current
 	rebase = true
 [diff]
-  memonicprefix = true
+  mnemonicPrefix = true
 [core]
   # Private key by default; IdentitiesOnly prevents agent keys from being offered first
   sshCommand = ssh -i ~/.ssh/id_ed25519 -o IdentitiesOnly=yes
