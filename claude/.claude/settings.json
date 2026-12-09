@@ -8,14 +8,17 @@
     "allow": [
       "Bash(npm run lint)",
       "Bash(npm run test *)",
+      "Bash(curl -s http://127.0.0.1:*)",
+      "Bash(curl -s http://localhost:*)",
       "Read(~/.zshrc)",
       "Read(~/.config/**)"
     ],
     "deny": [
-      "Bash(curl *)",
       "Read(./.env)",
       "Read(./.env.*)",
-      "Read(./secrets/**)"
+      "Read(./secrets/**)",
+      "Read(~/.zprofile_otto)",
+      "Read(~/.zprofile_local)"
     ]
   },
   "statusLine": {
