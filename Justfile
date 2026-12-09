@@ -128,6 +128,22 @@ install-tmux-plugins:
     fi
     "{{env_var('HOME')}}/.config/tmux/plugins/tpm/bin/install_plugins"
 
+# Write the Claude Code OAuth token from pass into ~/.zprofile_local (idempotent, no duplicates on rerun)
+deploy-claude-token:
+    @token="$(pass show software/claude.ai/cli-oauth-token)" || exit 1; \
+    if [ -z "$token" ]; then echo "pass show returned empty token" >&2; exit 1; fi; \
+    touch "{{env_var('HOME')}}/.zprofile_local"; \
+    awk '/# >>> claude-code-oauth-token >>>/{skip=1} skip{if(/# <<< claude-code-oauth-token <<</)skip=0; next} {print}' \
+        "{{env_var('HOME')}}/.zprofile_local" > "{{env_var('HOME')}}/.zprofile_local.tmp"; \
+    mv "{{env_var('HOME')}}/.zprofile_local.tmp" "{{env_var('HOME')}}/.zprofile_local"; \
+    { \
+        echo '# >>> claude-code-oauth-token >>>'; \
+        echo "export CLAUDE_CODE_OAUTH_TOKEN=\"$token\""; \
+        echo '# <<< claude-code-oauth-token <<<'; \
+    } >> "{{env_var('HOME')}}/.zprofile_local"; \
+    chmod 600 "{{env_var('HOME')}}/.zprofile_local"; \
+    echo "Claude Code OAuth token written to ~/.zprofile_local"
+
 # Deploy PipeWire configuration for different hosts
 deploy-pipewire:
     @if [ "{{os_name}}" != "Linux" ]; then \
