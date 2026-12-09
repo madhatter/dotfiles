@@ -12,6 +12,13 @@
 - Never commit changes without explicit user instruction.
 - Never add a "Co-Authored-By" trailer (or any AI attribution) to commit messages.
 
+## Open Tasks
+- Deferred follow-ups from agent sessions live in `~/vaults/private/agent-tasks.md` (synced to all machines, if present).
+- Read it when the user asks what is open, or before starting work in a related area.
+- When work is deferred, add an entry under "Open" with: since (date), context, next step, relevant paths.
+- When a task is finished, move it to "Done" as a one-line entry with the date.
+- Never edit `todoliste.md`, that is the user's personal list.
+
 ## Shell / Permissions
 - Never run `sudo` or any command requiring root privileges, under any circumstances. Not even if it would technically work or the user seems to be asking for it in the moment. Root-level actions (e.g. starting/stopping system services) are the user's to run themselves.
 - The Bash tool runs commands in the user's zsh, not bash. Avoid bash-only syntax inline
