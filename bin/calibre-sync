@@ -55,6 +55,7 @@ push() {
 }
 
 cmd_run() {
+  command -v "$CALIBRE_BIN" >/dev/null || die "calibre not found: $CALIBRE_BIN"
   pgrep -x calibre >/dev/null && die "calibre is already running, close it first"
   if check_lock; then
     echo "calibre-sync: stale lock from this host, last push did not finish; skipping pull" >&2
