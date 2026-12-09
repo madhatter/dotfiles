@@ -6,6 +6,7 @@ kotlin = "2"
 "npm:cdktf" = "latest"
 "npm:cdktf-cli" = { version = "latest", node = "22", trust_policy_excludes = ["detect-port@1.6.1"] }
 "npm:opencode-ai" = { version = "1", allow_builds = ["opencode-ai"] }
+python = "3.11"
 
 [settings]
 # Enable automatic .tool-versions creation for tools     
