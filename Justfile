@@ -17,6 +17,7 @@ all_packages := if os_name == "Darwin" {
 
 # General recipes for managing dotfiles with stow
 install: deploy-alacritty deploy-ghostty deploy-gnupg
+    mkdir -p "{{env_var('HOME')}}/.local/share/applications"
     stow -d {{justfile_directory()}} -t "{{env_var('HOME')}}" {{packages}}
 
 uninstall:
@@ -43,7 +44,7 @@ install-deps:
         brew install powerlevel10k fzf direnv mise jq oath-toolkit fastfetch alacritty vivid gnupg pinentry-mac ghostty tmux; \
     else \
         echo "Installing dependencies via pacman..."; \
-        yay -S --needed zsh-theme-powerlevel10k fzf direnv mise jq oath-toolkit fastfetch xclip alacritty vivid rofi rofi-calc papirus-icon-theme picom slock xss-lock gnupg pinentry redshift ghostty dunst neomutt msmtp fetchmail procmail urlscan w3m yazi tmux; \
+        yay -S --needed zsh-theme-powerlevel10k fzf direnv mise jq oath-toolkit fastfetch xclip alacritty vivid rofi rofi-calc papirus-icon-theme picom slock xss-lock gnupg pinentry redshift ghostty dunst neomutt msmtp fetchmail procmail urlscan w3m yazi tmux calibre rclone fuse3; \
     fi
 
 # Install work-related dependencies (AWS, cloud, infra tools) — macOS only
