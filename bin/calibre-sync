@@ -1,0 +1,97 @@
+#!/usr/bin/env bash
+# Sync a local Calibre library with Google Drive via rclone.
+# Usage: calibre-sync [run|pull|push|status]
+set -euo pipefail
+
+REMOTE="${CALIBRE_SYNC_REMOTE:-gdrive:Calibre Library}"
+REMOTE_BACKUP="${CALIBRE_SYNC_REMOTE_BACKUP:-gdrive:Calibre Backup}"
+LOCK="${CALIBRE_SYNC_LOCK:-gdrive:calibre-sync.lock}"
+LOCAL="${CALIBRE_SYNC_LOCAL:-$HOME/Calibre Library}"
+LOCAL_BACKUP="${XDG_STATE_HOME:-$HOME/.local/state}/calibre-sync/backup"
+CALIBRE_BIN="${CALIBRE_BIN:-calibre}"
+HOST="$(uname -n)"
+STAMP="$(date +%F_%H%M%S)"
+RCLONE_OPTS=(--fast-list)
+LOG="${XDG_STATE_HOME:-$HOME/.local/state}/calibre-sync/last.log"
+
+mkdir -p "$(dirname "$LOG")"
+exec > >(tee "$LOG") 2>&1
+echo "calibre-sync $* started $(date '+%F %T') on $HOST"
+
+# Keep the terminal open on failure so the error stays visible.
+trap 'rc=$?; if (( rc != 0 )) && [[ -t 0 ]]; then read -rp "Failed (exit $rc). Press Enter to close."; fi' EXIT
+
+die() {
+  echo "calibre-sync: $*" >&2
+  exit 1
+}
+
+lock_owner() {
+  rclone cat "$LOCK" 2>/dev/null || true
+}
+
+# Aborts if another host holds the lock. Returns 0 if this host holds a stale lock.
+check_lock() {
+  local owner
+  owner="$(lock_owner)"
+  [[ -z "$owner" || "$owner" == "$HOST" ]] || die "library is locked by '$owner'"
+  [[ "$owner" == "$HOST" ]]
+}
+
+take_lock() {
+  echo "$HOST" | rclone rcat "$LOCK"
+}
+
+release_lock() {
+  rclone deletefile "$LOCK" 2>/dev/null || echo "calibre-sync: warning: lock already gone" >&2
+}
+
+pull() {
+  rclone sync "$REMOTE" "$LOCAL" "${RCLONE_OPTS[@]}" --progress --backup-dir "$LOCAL_BACKUP/$STAMP"
+}
+
+push() {
+  rclone sync "$LOCAL" "$REMOTE" "${RCLONE_OPTS[@]}" --progress --backup-dir "$REMOTE_BACKUP/$STAMP"
+}
+
+cmd_run() {
+  pgrep -x calibre >/dev/null && die "calibre is already running, close it first"
+  if check_lock; then
+    echo "calibre-sync: stale lock from this host, last push did not finish; skipping pull" >&2
+  else
+    take_lock
+    pull || { release_lock; die "pull failed"; }
+  fi
+  # Push even if calibre exits non-zero, changes may have been written.
+  "$CALIBRE_BIN" --with-library "$LOCAL" || true
+  push
+  release_lock
+}
+
+cmd_pull() {
+  check_lock && die "stale lock from this host: unpushed local changes, run 'push' first"
+  take_lock
+  pull || { release_lock; die "pull failed"; }
+  release_lock
+}
+
+cmd_push() {
+  check_lock || take_lock
+  push
+  release_lock
+}
+
+cmd_status() {
+  echo "lock: $(lock_owner || true)"
+  # Show only file changes, hide directory mtime notices.
+  rclone sync "$LOCAL" "$REMOTE" "${RCLONE_OPTS[@]}" --dry-run 2>&1 \
+    | grep -v 'directory modification time' || true
+}
+
+case "${1:-run}" in
+  run) cmd_run ;;
+  pull) cmd_pull ;;
+  push) cmd_push ;;
+  status) cmd_status ;;
+  *) die "usage: calibre-sync [run|pull|push|status]" ;;
+esac
