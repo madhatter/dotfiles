@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Calibre
+GenericName=E-book library (synced)
+Comment=Pull library from Google Drive, run Calibre, push changes back
+Exec=/home/madhatter/bin/calibre-sync
+Icon=calibre-gui
+Terminal=true
+Categories=Office;

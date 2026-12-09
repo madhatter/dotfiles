@@ -12,6 +12,7 @@ dotfiles/
   alacritty-linux/    # Alacritty overrides for Linux
   alacritty-mac/      # Alacritty overrides for macOS
   bin/                # Utility scripts
+  calibre/            # Calibre launcher that runs calibre-sync (Arch only)
   certs/              # Custom CA certificate bundle
   claude/             # Claude Code config and statusline
   dunst/              # dunst notification daemon (Arch only)
