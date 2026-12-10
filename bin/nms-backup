@@ -1,0 +1,103 @@
+#!/usr/bin/env bash
+# nms-backup – Backup & restore for No Man's Sky savegames (Steam/Proton)
+#
+#   nms-backup backup [note]     Create a tar.gz backup (optional note ends up in the filename)
+#   nms-backup list              Show existing backups (newest first)
+#   nms-backup restore <file|latest>
+#                                 Restore a backup (a safety backup is created automatically first)
+#
+# Configuration via environment variables (defaults see below).
+
+set -euo pipefail
+
+NMS_DIR="${NMS_DIR:-$HOME/.local/share/Steam/steamapps/compatdata/275850/pfx/drive_c/users/steamuser/AppData/Roaming/HelloGames/NMS}"
+NMS_PROFILE="${NMS_PROFILE:-st_76561198058437960}"
+BACKUP_DIR="${NMS_BACKUP_DIR:-$HOME/diskstation/backup/nostromo}"
+PREFIX="nms-backup"
+
+die()  { echo "Error: $*" >&2; exit 1; }
+info() { echo "==> $*"; }
+
+check_game_not_running() {
+    if pgrep -fi 'NMS\.exe' >/dev/null; then
+        die "No Man's Sky is still running – please exit it completely first."
+    fi
+}
+
+check_paths() {
+    [[ -d "$NMS_DIR/$NMS_PROFILE" ]] || die "Save directory not found: $NMS_DIR/$NMS_PROFILE"
+    [[ -d "$BACKUP_DIR" && -w "$BACKUP_DIR" ]] || die "Backup target unreachable/not writable: $BACKUP_DIR (is the disk station mounted?)"
+}
+
+do_backup() {
+    local note="${1:-}" name file
+    check_paths
+    check_game_not_running
+    name="$PREFIX-$(date +%Y%m%d-%H%M%S)"
+    [[ -n "$note" ]] && name="$name-$(echo "$note" | tr -cs 'A-Za-z0-9_-' '_' | sed 's/_$//')"
+    file="$BACKUP_DIR/$name.tar.gz"
+
+    info "Backing up $NMS_PROFILE to $file"
+    tar czf "$file" -C "$NMS_DIR" "$NMS_PROFILE"
+    tar tzf "$file" >/dev/null || die "Archive is not readable: $file"
+    info "Done ($(du -h "$file" | cut -f1))"
+}
+
+do_list() {
+    [[ -d "$BACKUP_DIR" ]] || die "Backup target unreachable: $BACKUP_DIR"
+    ls -1t "$BACKUP_DIR"/"$PREFIX"-*.tar.gz 2>/dev/null | while read -r f; do
+        printf '%-8s %s\n' "$(du -h "$f" | cut -f1)" "$(basename "$f")"
+    done
+}
+
+resolve_backup() {
+    local arg="$1" f
+    if [[ "$arg" == "latest" ]]; then
+        f=$(ls -1t "$BACKUP_DIR"/"$PREFIX"-*.tar.gz 2>/dev/null | grep -v -- '-pre-restore' | head -n1 || true)
+    elif [[ -f "$arg" ]]; then
+        f="$arg"
+    else
+        f="$BACKUP_DIR/$arg"
+    fi
+    [[ -n "${f:-}" && -f "$f" ]] || die "Backup not found: $arg"
+    echo "$f"
+}
+
+do_restore() {
+    [[ $# -ge 1 ]] || die "Which backup? Provide a file or 'latest'. See: $0 list"
+    local file target old tmp
+    check_paths
+    check_game_not_running
+    file=$(resolve_backup "$1")
+    target="$NMS_DIR/$NMS_PROFILE"
+
+    tar tzf "$file" | grep "^$NMS_PROFILE/" >/dev/null || die "Archive does not contain $NMS_PROFILE/: $file"
+
+    echo "Restoring: $(basename "$file")"
+    echo "Target:    $target"
+    read -rp "Overwrite current state? [j/N] " ans
+    [[ "$ans" =~ ^[jJyY]$ ]] || { echo "Aborted."; exit 0; }
+
+    do_backup "pre-restore"
+
+    # Extract into a temporary directory on the same filesystem, then swap atomically
+    RESTORE_TMP=$(mktemp -d "$NMS_DIR/.restore.XXXXXX"); tmp="$RESTORE_TMP"
+    trap 'rm -rf "${RESTORE_TMP:-}"' EXIT
+    tar xzf "$file" -C "$tmp"
+    [[ -d "$tmp/$NMS_PROFILE" ]] || die "Extraction failed."
+
+    old="$target.old-$(date +%s)"
+    mv "$target" "$old"
+    mv "$tmp/$NMS_PROFILE" "$target"
+
+    info "Restored from $(basename "$file")"
+    echo "Note: The previous state was kept at: $old"
+    echo "Hint: If Steam asks about a cloud conflict on next start, choose the LOCAL version."
+}
+
+case "${1:-}" in
+    backup)  shift; do_backup "$@" ;;
+    list)    do_list ;;
+    restore) shift; do_restore "$@" ;;
+    *)       sed -n '2,9p' "$0" | sed 's/^# \{0,1\}//'; exit 1 ;;
+esac
