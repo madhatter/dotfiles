@@ -3,6 +3,42 @@
   "share": "disabled",
   "permission": {
     "edit": "ask",
-    "bash": "ask"
+    "bash": {
+      "*": "ask",
+      "cat *": "allow",
+      "head *": "allow",
+      "tail *": "allow",
+      "ls *": "allow",
+      "wc *": "allow",
+      "grep *": "allow",
+      "rg *": "allow",
+      "pwd": "allow",
+      "which *": "allow",
+      "git status*": "allow",
+      "git diff*": "allow",
+      "git log*": "allow",
+      "git show*": "allow"
+    },
+    "ctx_search": "allow",
+    "ctx_index": "allow",
+    "ctx_stats": "allow",
+    "ctx_doctor": "allow"
+  },
+  "formatter": true,
+  "lsp": true,
+  "plugin": [
+    "context-mode@latest"
+  ],
+  "mcp": {
+    "context-mode": {
+      "type": "local",
+      "command": [
+        "node",
+        "{env:HOME}/.cache/opencode/packages/context-mode@latest/node_modules/context-mode/server.mjs",
+        "--agent",
+        "opencode"
+      ],
+      "enabled": true
+    }
   }
 }

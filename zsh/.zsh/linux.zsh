@@ -20,3 +20,5 @@ alias audio-m32up='pactl set-card-profile alsa_card.pci-0000_0b_00.1 output:hdmi
 # opencode: merge local LLM providers from llm-local into the global config
 [[ -f "$HOME/code/llm-local/config/opencode_orchestrator.json" ]] && \
   export OPENCODE_CONFIG="$HOME/code/llm-local/config/opencode_orchestrator.json"
+# keep Claude Code skills (~/.claude/skills) out of opencode
+export OPENCODE_DISABLE_CLAUDE_CODE_SKILLS=1
