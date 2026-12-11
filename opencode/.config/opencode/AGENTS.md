@@ -20,6 +20,16 @@
 - Never commit or push without explicit instruction; ask whether to do it now or leave it to the user.
 - Commit messages in English, no AI attribution (e.g. "Co-Authored-By").
 
+## Open Tasks
+- Deferred follow-ups from agent sessions live in `~/vaults/private/agent-tasks.md` (synced to all machines, if present).
+- Read it when the user asks what is open.
+- Before changing a file in `~/dotfiles`, `~/code` or `~/vaults`, grep it for the file
+  or tool name (e.g. `grep -n nms-backup ~/vaults/private/agent-tasks.md`) and mention
+  any open entry to the user.
+- When work is deferred, add an entry under "Open" with: since (date), context, next step, relevant paths.
+- When a task is finished, move it to "Done" as a one-line entry with the date.
+- Never edit `todoliste.md`, that is the user's personal list.
+
 ## Shell
 - Never run `sudo` or anything requiring root. Root-level actions are the user's to run.
 
