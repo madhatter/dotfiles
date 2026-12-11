@@ -18,7 +18,10 @@
 - Before changing a file in `~/dotfiles`, `~/code` or `~/vaults`, grep it for the file
   or tool name (e.g. `grep -n nms-backup ~/vaults/private/agent-tasks.md`) and mention
   any open entry to the user.
-- When work is deferred, add an entry under "Open" with: since (date), context, next step, relevant paths.
+- Whenever something stays open (deferred work, a follow-up, a problem noticed on the side),
+  ask the user whether to add it to `agent-tasks.md`. Do not end a session with open points
+  that were neither recorded nor explicitly dismissed.
+- Entries under "Open" contain: since (date), context, next step, relevant paths.
 - When a task is finished, move it to "Done" as a one-line entry with the date.
 - Never edit `todoliste.md`, that is the user's personal list.
 
