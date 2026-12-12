@@ -28,17 +28,5 @@
   "lsp": true,
   "plugin": [
     "context-mode@latest"
-  ],
-  "mcp": {
-    "context-mode": {
-      "type": "local",
-      "command": [
-        "node",
-        "{env:HOME}/.cache/opencode/packages/context-mode@latest/node_modules/context-mode/server.mjs",
-        "--agent",
-        "opencode"
-      ],
-      "enabled": true
-    }
-  }
+  ]
 }
