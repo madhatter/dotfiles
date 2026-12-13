@@ -22,7 +22,8 @@
     "ctx_search": "allow",
     "ctx_index": "allow",
     "ctx_stats": "allow",
-    "ctx_doctor": "allow"
+    "ctx_doctor": "allow",
+    "searxng_web_url_read": "deny"
   },
   "formatter": true,
   "lsp": true,
