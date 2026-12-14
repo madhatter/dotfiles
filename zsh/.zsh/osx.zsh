@@ -21,10 +21,12 @@ if command -v colima >/dev/null 2>&1 && colima status >/dev/null 2>&1; then
 fi
 
 # fpath for completions
-FPATH=$(brew --prefix)/share/zsh-completions:$(brew --prefix)/share/zsh/site-functions:$FPATH
+# HOMEBREW_PREFIX comes from `brew shellenv` in .zprofile; fallback for non-login shells
+: ${HOMEBREW_PREFIX:=$(brew --prefix)}
+FPATH=$HOMEBREW_PREFIX/share/zsh-completions:$HOMEBREW_PREFIX/share/zsh/site-functions:$FPATH
 
 # Homebrew occasionally makes share/ group-writable, which compinit rejects
-_brew_share="$(brew --prefix)/share"
+_brew_share="$HOMEBREW_PREFIX/share"
 if [[ -O $_brew_share && -n $(find "$_brew_share" -maxdepth 0 -perm -g+w) ]]; then
   chmod g-w "$_brew_share"
 fi

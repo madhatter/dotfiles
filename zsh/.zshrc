@@ -281,7 +281,7 @@ yays() { yay -Ss "$@" --color always | awk '/\(Orphaned\)/{getline; next} 1'; }
 # load p10k in graphical sessions and SSH, fall back to plain prompt on TTY
 if [[ -n "$DISPLAY" || -n "$WAYLAND_DISPLAY" || -n "$SSH_CLIENT" || -n "$SSH_CONNECTION" ]]; then
   for _p10k in \
-    "$(brew --prefix 2>/dev/null)/share/powerlevel10k/powerlevel10k.zsh-theme" \
+    "$HOMEBREW_PREFIX/share/powerlevel10k/powerlevel10k.zsh-theme" \
     "/usr/share/zsh-theme-powerlevel10k/powerlevel10k.zsh-theme" \
     "$HOME/powerlevel10k/powerlevel10k.zsh-theme"; do
     [[ -f "$_p10k" ]] && { source "$_p10k"; break }
