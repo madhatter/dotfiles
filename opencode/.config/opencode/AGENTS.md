@@ -1,7 +1,7 @@
 # Global Instructions
 
 ## Communication
-- Always respond in German, regardless of the user's language.
+- Always respond in English, regardless of the user's language.
 - Explain the reasoning ("why") behind suggestions, not just code.
 - Be clear and structured; prefer predictable, step-by-step answers over loose brainstorming.
 - For library APIs, CLI tools or version-specific details: check current docs
