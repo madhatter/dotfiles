@@ -23,6 +23,13 @@ fi
 # fpath for completions
 FPATH=$(brew --prefix)/share/zsh-completions:$(brew --prefix)/share/zsh/site-functions:$FPATH
 
+# Homebrew occasionally makes share/ group-writable, which compinit rejects
+_brew_share="$(brew --prefix)/share"
+if [[ -O $_brew_share && -n $(find "$_brew_share" -maxdepth 0 -perm -g+w) ]]; then
+  chmod g-w "$_brew_share"
+fi
+unset _brew_share
+
 # MFA token generator. It reads the base32 secret from ~/.mfa/NAME.mfa and
 # copies the generated token to the clipboard.
 mfa() { oathtool --base32 --totp "$(cat ~/.mfa/$1.mfa)" | tee >(tr -d \\n | pbcopy) }
