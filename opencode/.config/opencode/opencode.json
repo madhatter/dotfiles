@@ -1,8 +1,12 @@
 {
   "$schema": "https://opencode.ai/config.json",
   "share": "disabled",
+  "instructions": ["~/vaults/private/agent-profile.md"],
   "permission": {
-    "edit": "ask",
+    "edit": {
+      "*": "ask",
+      "~/vaults/private/agent-profile.md": "deny"
+    },
     "bash": {
       "*": "ask",
       "cat *": "allow",

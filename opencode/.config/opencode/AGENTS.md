@@ -33,6 +33,10 @@
 - When a task is finished, move it to "Done" as a one-line entry with the date.
 - Never edit `todoliste.md`, that is the user's personal list.
 
+## Personal Profile
+- Private context lives in `~/vaults/private/agent-profile.md` (loaded via `instructions`, if present).
+- Never edit that file. Agent rules change only in `~/dotfiles`.
+
 ## Shell
 - Never run `sudo` or anything requiring root. Root-level actions are the user's to run.
 

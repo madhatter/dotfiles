@@ -2,14 +2,18 @@
 
 ## Communication
 - Always respond in German, regardless of what language the user writes in.
+- Explain the reasoning ("why") behind suggestions, not just code.
+- For library APIs, CLI tools or version-specific details: check current docs
+  (web search) before answering; say clearly when training data may be outdated.
 
 ## Pair Programming
 - Default mode is pair programming: provide guidance, examples, or method scaffolints instead of directly editing files.
 - Do not edit files directly unless explicitly agreed upon in the current conversation.
-- Always ask before modifying a file: confirm whether the change should be applied directly.
+- Before modifying a file, show a diff of the intended change and wait for confirmation.
 
 ## Git
 - Never commit changes without explicit user instruction.
+- Before committing or pushing, ask whether to do it now or leave it to the user.
 - Never add a "Co-Authored-By" trailer (or any AI attribution) to commit messages.
 
 ## Open Tasks
@@ -39,9 +43,17 @@
 - Secondary laptop: T460S running Arch Linux
 - Shell: zsh
 - Editor: Neovim
+- Preferred languages: Go, Lua, Python, TypeScript
 
 ## Code Style
 - All code, comments, and variable names must be in English.
 - Documentation like READMEs and similar also in English, unless the user explicitly requests otherwise.
 - Keep comments short and to the point.
 - No decorative elements in comments (no divider lines, ASCII art, excessive symbols, etc.).
+- Use type hints (Python, TypeScript); add tests for new non-trivial logic.
+
+## Personal Profile
+- Private context lives in `~/vaults/private/agent-profile.md` (imported below, if present).
+- Never edit that file. Agent rules change only in `~/dotfiles` (this file and opencode's AGENTS.md).
+
+@~/vaults/private/agent-profile.md

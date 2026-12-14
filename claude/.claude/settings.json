@@ -18,7 +18,9 @@
       "Read(./.env.*)",
       "Read(./secrets/**)",
       "Read(~/.zprofile_otto)",
-      "Read(~/.zprofile_local)"
+      "Read(~/.zprofile_local)",
+      "Edit(~/vaults/private/agent-profile.md)",
+      "Write(~/vaults/private/agent-profile.md)"
     ]
   },
   "statusLine": {
