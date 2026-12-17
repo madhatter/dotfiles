@@ -1,5 +1,11 @@
+# Skip git segments on network mounts, where git calls are slow and block the prompt.
+function _p10k_in_git_repo() {
+  [[ $PWD == $HOME/diskstation(|/*) ]] && return 1
+  git rev-parse --is-inside-work-tree &>/dev/null
+}
+
 function _p10k_git_status() {
-  git rev-parse --is-inside-work-tree &>/dev/null || return
+  _p10k_in_git_repo || return
 
   local branch
   branch=$(git rev-parse --abbrev-ref HEAD 2>/dev/null)
@@ -88,7 +94,7 @@ function _p10k_git_status() {
   typeset -g POWERLEVEL9K_BACKGROUND_JOBS_FOREGROUND='#fabd2f'
 
   # GitHub user: dark pill (inner), hidden outside git repos
-  typeset -g POWERLEVEL9K_CUSTOM_GITHUB_USER='git rev-parse --is-inside-work-tree &>/dev/null && echo "${GITHUB_ACTIVE_HANDLE:-madhatter}"'
+  typeset -g POWERLEVEL9K_CUSTOM_GITHUB_USER='_p10k_in_git_repo && echo "${GITHUB_ACTIVE_HANDLE:-madhatter}"'
   typeset -g POWERLEVEL9K_CUSTOM_GITHUB_USER_FOREGROUND=7
   typeset -g POWERLEVEL9K_CUSTOM_GITHUB_USER_BACKGROUND='#3c3836'
 
