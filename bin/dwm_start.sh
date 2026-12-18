@@ -15,8 +15,9 @@ export _JAVA_AWT_WM_NONREPARENTING=1
 dbus-update-activation-environment --systemd DISPLAY XAUTHORITY
 
 # Enforce 4K resolution and refresh rate
-xrandr --output "$DISPLAY_OUTPUT" --mode "$DISPLAY_MODE" --rate "$DISPLAY_RATE" --primary \
-         --output "$DISPLAY_DISABLE" --off
+# Disable the secondary output first; changing both in one call fails on nvidia
+xrandr --output "$DISPLAY_DISABLE" --off
+xrandr --output "$DISPLAY_OUTPUT" --mode "$DISPLAY_MODE" --rate "$DISPLAY_RATE" --primary
 
 # Apply US Macintosh keyboard layout to replicate macOS dead keys behavior
 # Right Alt + u, followed by u/o/a will produce ü/ö/ä
