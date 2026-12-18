@@ -61,7 +61,8 @@ static const Rule rules[] = {
 	{ "discord",		NULL,		NULL,		1 << 5,			0, 				1,		-1 }, // appears on tag 6, floating
 	{ "Alacritty",		NULL,		"ncmpcpp",	1 << 6,			1, 				1,		-1 }, // appears on tag 7, floating, centered
 	{ "Spotify",		NULL,		NULL,		1 << 6,			0, 				1,		-1 }, // appears on tag 7, floating
-	{ "steam",			NULL,		NULL,		1 << 7,			0, 				1,		-1 }, // appears on tag 8, floating
+	{ "steam",			"steamwebhelper",	NULL,	1 << 7,			0, 				1,		-1 }, // Steam client: tag 8, floating
+	{ "steam_app_",		NULL,		NULL,		0,				0, 				0,		 1 }, // Proton games: TV (monitor 1) if active
 	{ "Gimp",			NULL,		NULL,		1 << 8,			0, 				1,		-1 }, // appears on tag 9, floating
 };
 
