@@ -14,6 +14,11 @@ mfa() { oathtool --base32 --totp "$(cat ~/.mfa/$1.mfa)" | tee >(xclip -in -selec
 alias audio-samsung='pactl set-card-profile alsa_card.pci-0000_0b_00.1 output:hdmi-stereo'
 alias audio-m32up='pactl set-card-profile alsa_card.pci-0000_0b_00.1 output:hdmi-stereo-extra1'
 
+# Samsung TV as second display. Only touch HDMI-0: changing both outputs
+# in one xrandr call fails on nvidia. While active, games open on the TV (dwm rule).
+tv-on()  { xrandr --output HDMI-0 --mode 3840x2160 --rate 60 --right-of DP-4 }
+tv-off() { xrandr --output HDMI-0 --off }
+
 # systemd user ssh-agent (ssh-agent.socket)
 [[ -S "$XDG_RUNTIME_DIR/ssh-agent.socket" ]] && export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent.socket"
 
